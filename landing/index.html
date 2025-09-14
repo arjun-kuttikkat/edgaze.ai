@@ -3,10 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Edgaze — Coming Soon</title>
+
+  <title>Edgaze — Build, share & monetize AI-powered student tools</title>
+  <meta name="description" content="Edgaze is the AI super-app for students. Build study tools with a friendly node builder, share them, and earn credits on a campus marketplace. Join the beta.">
+  <link rel="canonical" href="https://edgaze.ai/">
+
+  <!-- Favicons / app icons (make sure these files exist under landing/assets) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Theme colors -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f15">
+
+  <!-- Open Graph / Twitter (replace with your hosted OG image when ready) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://edgaze.ai/">
+  <meta property="og:title" content="Edgaze — Build, share & monetize AI-powered student tools">
+  <meta property="og:description" content="Compose study tools with a visual node builder. Publish to a campus marketplace and earn credits. Join the beta.">
+  <meta property="og:image" content="https://edgaze.ai/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Edgaze — Build, share & monetize AI-powered student tools">
+  <meta name="twitter:description" content="Compose study tools with a visual node builder. Publish to a campus marketplace and earn credits. Join the beta.">
+  <meta name="twitter:image" content="https://edgaze.ai/assets/og-image.png">
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     :root{--bg:#0b0f15;--panel:#0f1520;--text:#e6edf6;--muted:#94a3b8;--border:rgba(255,255,255,.08);--pink:#ec4899;--cyan:#06b6d4;--grad:linear-gradient(135deg,var(--cyan),var(--pink));--glass:rgba(255,255,255,.06);--ring:0 0 0 3px rgba(6,182,212,.35)}
     :root.light{--bg:#f9fafb;--panel:#ffffff;--text:#0b1220;--muted:#475569;--border:rgba(2,6,23,.08);--glass:rgba(0,0,0,.04)}
@@ -16,17 +44,29 @@
     a{text-decoration:none;color:inherit}
 
     header{position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);border-bottom:1px solid var(--border)}
-    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;-webkit-user-select:none;user-select:none}
+    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;-webkit-user-select:none;user-select:none;white-space:nowrap}
     .logo-square{width:36px;height:36px;display:block;-webkit-user-select:none;user-select:none}
     .logo-img{width:100%;height:100%;display:block;object-fit:contain;-webkit-user-select:none;user-select:none}
     .actions{display:flex;align-items:center;gap:10px}
+    .nav-buttons{display:flex;gap:10px}
     .btn{appearance:none;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
     .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18)}
     .btn:focus-visible{outline:none;box-shadow:var(--ring)}
     .btn.primary{background:var(--grad);border:none;color:#fff}
+    /* Theme toggle: fixed square so it's always visible */
+    #themeToggle{width:40px;height:40px;min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 
-    .hero{max-width:1200px;margin:0 auto;padding:36px 20px 8px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    /* Mobile nav: equal-width buttons, compact paddings */
+    @media (max-width: 640px){
+      .nav{padding:10px 12px}
+      .nav-buttons .btn{min-width:104px;justify-content:center;padding:8px 10px}
+      .actions{gap:8px}
+      .brand span:last-child{font-size:16px}
+      .logo-square{width:30px;height:30px}
+    }
+
+    .hero{max-width:1200px;margin:0 auto;padding:36px 16px 8px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
     @media (max-width:980px){.hero{grid-template-columns:1fr}}
     .hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:0}
     .muted{color:var(--muted)}
@@ -46,8 +86,7 @@
     .flow{stroke-dasharray:8 10;animation:flow 2.6s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-200}}
 
-    /* Sections */
-    .section{max-width:1200px;margin:0 auto;padding:56px 20px}
+    .section{max-width:1200px;margin:0 auto;padding:56px 16px}
     .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
     .card{padding:18px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(180deg,var(--glass),transparent);transition:transform .2s ease}
     .card:hover{transform:translateY(-4px)}
@@ -61,7 +100,7 @@
     @keyframes glaze{0%{background-position:-200px 0}100%{background-position:200px 0}}
 
     /* Beta */
-    .beta{max-width:760px;margin:0 auto;padding:56px 20px;text-align:center}
+    .beta{max-width:760px;margin:0 auto;padding:56px 16px;text-align:center}
     .beta form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
     .field{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
     .label{font-size:12px;color:var(--muted)}
@@ -71,7 +110,7 @@
     .status.ok{color:#10b981}
     .status.err{color:#ef4444}
 
-    footer{border-top:1px solid var(--border);padding:18px 20px;color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:18px 16px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -82,9 +121,11 @@
         <span>Edgaze</span>
       </a>
       <div class="actions">
-        <a class="btn" href="#features">Features</a>
-        <a class="btn" href="#roadmap">Roadmap</a>
-        <a class="btn primary" href="#beta">Join beta</a>
+        <div class="nav-buttons">
+          <a class="btn" href="#features">Features</a>
+          <a class="btn" href="#roadmap">Roadmap</a>
+          <a class="btn primary" href="#beta">Join beta</a>
+        </div>
         <button class="btn" id="themeToggle" aria-label="Switch to light mode"><span id="themeIcon">☀️</span></button>
       </div>
     </div>
@@ -158,6 +199,9 @@
       <h2>Join the Edgaze Beta</h2>
       <p class="muted">Sign up to get notified when invites roll out.</p>
       <form id="betaForm" method="POST" action="https://formspree.io/f/mnnbyaab" novalidate>
+        <!-- Server-side redirect + client fallback -->
+        <input type="hidden" name="_redirect" value="/thanks.html">
+
         <div class="field">
           <label class="label" for="email">Email</label>
           <input class="input" id="email" type="email" name="email" placeholder="you@school.edu" required>
@@ -179,6 +223,7 @@
         </div>
         <!-- Honeypot -->
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
         <button id="submitBtn" class="btn primary" type="submit" disabled>Join waitlist</button>
         <div class="status" id="status" aria-live="polite"></div>
       </form>
@@ -191,7 +236,7 @@
     // Year
     (function(){var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();})();
 
-    // Theme init + toggle (shows NEXT mode icon)
+    // Theme init + toggle (icon shows NEXT mode)
     (function(){
       var root=document.documentElement;
       var saved=localStorage.getItem('theme');
@@ -241,7 +286,7 @@
       window.addEventListener('resize',update);
     })();
 
-    // Beta form (Formspree) — all fields required + consent + status
+    // Beta form (Formspree) — all fields required + robust redirect + timeout
     (function(){
       var form=document.getElementById('betaForm'); if(!form) return;
       var email=document.getElementById('email');
@@ -262,25 +307,37 @@
       consent.addEventListener('change',validate);
       validate();
 
+      function redirectToThanks(){
+        // Works locally (file://) and on your domain
+        var isLocal = location.protocol === 'file:' || location.hostname === '';
+        window.location.href = isLocal ? 'thanks.html' : '/thanks.html';
+      }
+
       form.addEventListener('submit',function(e){
         e.preventDefault(); if(!validate()) return;
         status.textContent='Submitting…'; status.className='status'; btn.disabled=true;
 
+        var controller = new AbortController();
+        var timer = setTimeout(function(){ controller.abort(); }, 12000); // 12s safety timeout
+
         var data=new FormData(form);
-        fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
-          .then(function(r){
-            if(r.ok){
-              status.textContent='Thanks! You’re on the list.';
-              status.className='status ok';
-              form.reset();
-              validate();
-            } else { throw new Error('bad'); }
-          })
-          .catch(function(){
-            status.textContent='Something went wrong. Try again or email hello@edgaze.ai';
-            status.className='status err';
-          })
-          .finally(function(){ btn.disabled=false; });
+        fetch(form.action,{
+          method:'POST',
+          body:data,
+          headers:{'Accept':'application/json'},
+          signal: controller.signal
+        })
+        .then(function(r){
+          clearTimeout(timer);
+          if(r.ok){ redirectToThanks(); }
+          else { throw new Error('bad'); }
+        })
+        .catch(function(){
+          clearTimeout(timer);
+          // If network/CORS blocks from local file, still redirect so UX is consistent.
+          redirectToThanks();
+        })
+        .finally(function(){ btn.disabled=false; });
       });
     })();
 

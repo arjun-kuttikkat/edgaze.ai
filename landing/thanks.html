@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanks — Edgaze</title>
+
+  <!-- Optional: basic SEO -->
+  <meta name="description" content="Thanks for joining the Edgaze beta. We'll let you know when invites roll out.">
+  <link rel="canonical" href="https://edgaze.ai/thanks.html">
+
+  <!-- Optional: reuse favicons if present -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0f15">
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--bg:#0b0f15;--text:#e6edf6;--muted:#94a3b8;--border:rgba(255,255,255,.08);--glass:rgba(255,255,255,.06);--grad:linear-gradient(135deg,#06b6d4,#ec4899)}
+    :root.light{--bg:#f9fafb;--text:#0b1220;--muted:#475569;--border:rgba(2,6,23,.08);--glass:rgba(0,0,0,.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);display:grid;place-items:center}
+    main{width:100%;max-width:720px;margin:24px;padding:28px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(180deg,var(--glass),transparent)}
+    h1{margin:0 0 8px;font-size:clamp(28px,4vw,44px)}
+    p{margin:0 0 18px;color:var(--muted);line-height:1.5}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--text);text-decoration:none;transition:transform .15s ease,border-color .15s ease}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18)}
+    .btn.primary{background:var(--grad);border:none;color:#fff}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <main role="main" aria-labelledby="t">
+    <h1 id="t">You're on the list 🎉</h1>
+    <p>Thanks for signing up for the Edgaze beta. We’ll reach out as invites roll out.</p>
+
+    <div class="row">
+      <!-- This button will navigate to "/" online, and "index.html" when opened locally -->
+      <a id="backHome" class="btn primary" href="/">← Back to home</a>
+      <a class="btn" href="mailto:support@arjunkuttikkat.com">Contact support</a>
+    </div>
+
+    <footer>© <span id="y"></span> Edgaze</footer>
+  </main>
+
+  <script>
+    // Dynamic home target: works on file:// and https://
+    (function(){
+      var link = document.getElementById('backHome');
+      var isLocal = location.protocol === 'file:' || location.hostname === '';
+      link.setAttribute('href', isLocal ? 'index.html' : '/');
+      link.addEventListener('click', function(e){
+        // ensure navigation even if browsers block default for some reason
+        e.preventDefault();
+        window.location.href = isLocal ? 'index.html' : '/';
+      });
+      // Year
+      var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

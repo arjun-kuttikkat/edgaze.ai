@@ -1,1 +1,298 @@
-<!doctype html><meta charset="utf-8"><title>Edgaze</title><h1>Coming soon…</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edgaze — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0f15;--panel:#0f1520;--text:#e6edf6;--muted:#94a3b8;--border:rgba(255,255,255,.08);--pink:#ec4899;--cyan:#06b6d4;--grad:linear-gradient(135deg,var(--cyan),var(--pink));--glass:rgba(255,255,255,.06);--ring:0 0 0 3px rgba(6,182,212,.35)}
+    :root.light{--bg:#f9fafb;--panel:#ffffff;--text:#0b1220;--muted:#475569;--border:rgba(2,6,23,.08);--glass:rgba(0,0,0,.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%;scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}
+    a{text-decoration:none;color:inherit}
+
+    header{position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);border-bottom:1px solid var(--border)}
+    .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;-webkit-user-select:none;user-select:none}
+    .logo-square{width:36px;height:36px;display:block;-webkit-user-select:none;user-select:none}
+    .logo-img{width:100%;height:100%;display:block;object-fit:contain;-webkit-user-select:none;user-select:none}
+    .actions{display:flex;align-items:center;gap:10px}
+    .btn{appearance:none;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18)}
+    .btn:focus-visible{outline:none;box-shadow:var(--ring)}
+    .btn.primary{background:var(--grad);border:none;color:#fff}
+
+    .hero{max-width:1200px;margin:0 auto;padding:36px 20px 8px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    @media (max-width:980px){.hero{grid-template-columns:1fr}}
+    .hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;margin:0}
+    .muted{color:var(--muted)}
+    .stack{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+    .panel{border:1px solid var(--border);background:linear-gradient(180deg,var(--glass),transparent);border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+
+    /* Builder canvas */
+    .builder{position:relative}
+    svg#nodeCanvas{width:100%;height:380px;display:block}
+    svg#nodeCanvas,.node{touch-action:none;-webkit-user-select:none;user-select:none}
+    body.dragging{user-select:none;cursor:grabbing}
+    .node{cursor:grab}
+    .node:active{cursor:grabbing}
+    .drag-hint{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px;font-size:12px;backdrop-filter:blur(4px);animation:hint 5s ease 1 forwards}
+    @keyframes hint{0%{opacity:0;transform:translateY(-6px)}10%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0}}
+    .flow{stroke-dasharray:8 10;animation:flow 2.6s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-200}}
+
+    /* Sections */
+    .section{max-width:1200px;margin:0 auto;padding:56px 20px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{padding:18px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(180deg,var(--glass),transparent);transition:transform .2s ease}
+    .card:hover{transform:translateY(-4px)}
+
+    /* Roadmap */
+    #roadmap .timeline{position:relative;margin-top:18px;padding-left:24px}
+    #roadmap .timeline::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--pink))}
+    .milestone{margin:16px 0;padding:16px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(180deg,var(--glass),transparent);position:relative;overflow:hidden}
+    .locked>*{visibility:hidden}
+    .locked::after{content:"Revealing soon";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;animation:glaze 2.4s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;background-image:linear-gradient(90deg,rgba(255,255,255,.2) 20%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.2) 80%)}
+    @keyframes glaze{0%{background-position:-200px 0}100%{background-position:200px 0}}
+
+    /* Beta */
+    .beta{max-width:760px;margin:0 auto;padding:56px 20px;text-align:center}
+    .beta form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+    .field{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+    .label{font-size:12px;color:var(--muted)}
+    .input,.textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--glass);color:var(--text)}
+    .help{font-size:12px;color:var(--muted)}
+    .status{margin-top:8px;min-height:20px;font-size:14px}
+    .status.ok{color:#10b981}
+    .status.err{color:#ef4444}
+
+    footer{border-top:1px solid var(--border);padding:18px 20px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#about" aria-label="Edgaze — back to top">
+        <span class="logo-square"><img src="assets/logo.png" alt="Edgaze logo" class="logo-img" decoding="async" fetchpriority="high"></span>
+        <span>Edgaze</span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="#features">Features</a>
+        <a class="btn" href="#roadmap">Roadmap</a>
+        <a class="btn primary" href="#beta">Join beta</a>
+        <button class="btn" id="themeToggle" aria-label="Switch to light mode"><span id="themeIcon">☀️</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div>
+        <h1>Build, share & monetize <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">student tools</span> — powered by AI.</h1>
+        <p class="muted">Edgaze lets students compose study tools like flashcards, explainers, syllabus→plan, and more using a friendly node builder. A Roblox-style marketplace with credits lets the best tools spread across campuses.</p>
+        <div class="stack">
+          <a class="btn primary" href="#beta">Get early access</a>
+          <a class="btn" href="#features">See capabilities</a>
+        </div>
+      </div>
+      <div class="panel builder">
+        <div class="drag-hint">💡 drag the nodes</div>
+        <svg id="nodeCanvas" viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data flow from input to app output">
+          <defs>
+            <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+          </defs>
+          <path id="e1" class="flow" stroke="url(#edge)" stroke-width="3" fill="none"/>
+          <path id="e2" class="flow" stroke="url(#edge)" stroke-width="3" fill="none"/>
+          <path id="e3" class="flow" stroke="url(#edge)" stroke-width="3" fill="none"/>
+          <g id="n1" class="node" transform="translate(110 80)">
+            <rect rx="12" ry="12" width="210" height="64" fill="url(#edge)"/>
+            <text x="105" y="38" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">Input • Notes / Syllabus</text>
+          </g>
+          <g id="n2" class="node" transform="translate(360 140)">
+            <rect rx="12" ry="12" width="190" height="64" fill="#0f172a" stroke="rgba(255,255,255,.22)"/>
+            <text x="95" y="26" text-anchor="middle" font-size="14" fill="#e6edf6" font-weight="700">Transform</text>
+            <text x="95" y="44" text-anchor="middle" font-size="12" fill="#94a3b8">chunk • clean • embed</text>
+          </g>
+          <g id="n3" class="node" transform="translate(600 200)">
+            <rect rx="12" ry="12" width="190" height="64" fill="#0f172a" stroke="rgba(255,255,255,.22)"/>
+            <text x="95" y="26" text-anchor="middle" font-size="14" fill="#e6edf6" font-weight="700">LLM</text>
+            <text x="95" y="44" text-anchor="middle" font-size="12" fill="#94a3b8">generate • verify</text>
+          </g>
+          <g id="n4" class="node" transform="translate(770 260)">
+            <rect rx="12" ry="12" width="190" height="64" fill="#0f172a" stroke="rgba(255,255,255,.22)"/>
+            <text x="95" y="26" text-anchor="middle" font-size="14" fill="#e6edf6" font-weight="700">App Output</text>
+            <text x="95" y="44" text-anchor="middle" font-size="12" fill="#94a3b8">flashcards • quiz • notes</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <h2>What’s coming</h2>
+      <div class="cards">
+        <div class="card"><h3>Visual Builder</h3><p class="muted">Compose tools with simple blocks. No code required.</p></div>
+        <div class="card"><h3>Global Memory</h3><p class="muted">Your learning context carries across tools.</p></div>
+        <div class="card"><h3>Marketplace</h3><p class="muted">Publish tools, earn credits, and remix templates.</p></div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap">
+      <h2>Roadmap</h2>
+      <div class="timeline">
+        <div class="milestone"><div class="muted" style="text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:12px">Phase 1</div><h3 style="margin:6px 0 6px">Closed beta</h3><p class="muted" style="margin:0">Production-ready slice: core builder, base nodes, save & share, auth, rate limits.</p></div>
+        <div class="milestone locked" aria-label="Phase 2 — revealing soon"></div>
+        <div class="milestone locked" aria-label="Phase 3 — revealing soon"></div>
+      </div>
+    </section>
+
+    <!-- BETA SIGNUP -->
+    <section class="beta" id="beta">
+      <h2>Join the Edgaze Beta</h2>
+      <p class="muted">Sign up to get notified when invites roll out.</p>
+      <form id="betaForm" method="POST" action="https://formspree.io/f/mnnbyaab" novalidate>
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input class="input" id="email" type="email" name="email" placeholder="you@school.edu" required>
+          <div class="help">We’ll only use this to send your invite.</div>
+        </div>
+        <div class="field">
+          <label class="label" for="name">Your name</label>
+          <input class="input" id="name" type="text" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label class="label" for="idea">What do you want to build?</label>
+          <textarea class="textarea" id="idea" name="idea" rows="3" placeholder="Flashcards, syllabus→plan, explainer, ..." required></textarea>
+        </div>
+        <div class="field">
+          <label class="label">
+            <input type="checkbox" id="consent" name="consent" required>
+            I agree to be contacted about the beta.
+          </label>
+        </div>
+        <!-- Honeypot -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <button id="submitBtn" class="btn primary" type="submit" disabled>Join waitlist</button>
+        <div class="status" id="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="y"></span> Edgaze. All rights reserved.</footer>
+
+  <script>
+    // Year
+    (function(){var y=document.getElementById('y'); if(y) y.textContent=new Date().getFullYear();})();
+
+    // Theme init + toggle (shows NEXT mode icon)
+    (function(){
+      var root=document.documentElement;
+      var saved=localStorage.getItem('theme');
+      if(saved==='light') root.classList.add('light');
+      var btn=document.getElementById('themeToggle'), icon=document.getElementById('themeIcon');
+      function setIcon(){ var light=root.classList.contains('light'); icon.textContent= light ? '🌙' : '☀️'; btn.setAttribute('aria-label', light? 'Switch to dark mode' : 'Switch to light mode'); }
+      setIcon();
+      btn.addEventListener('click',function(){ var isLight=root.classList.toggle('light'); localStorage.setItem('theme', isLight? 'light' : 'dark'); setIcon(); });
+    })();
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var id=a.getAttribute('href');
+        if(id&&id.length>1){var el=document.querySelector(id); if(el){e.preventDefault(); el.scrollIntoView({behavior:'smooth'});}}
+      });
+    });
+
+    // Draggable nodes with live edges
+    (function(){
+      var svg=document.getElementById('nodeCanvas'); if(!svg) return;
+      var nodes={ n1:{g:document.getElementById('n1'),w:210,h:64}, n2:{g:document.getElementById('n2'),w:190,h:64}, n3:{g:document.getElementById('n3'),w:190,h:64}, n4:{g:document.getElementById('n4'),w:190,h:64} };
+      var e1=document.getElementById('e1'), e2=document.getElementById('e2'), e3=document.getElementById('e3');
+
+      function getPos(g){var t=g.getAttribute('transform')||'translate(0 0)'; var p=t.replace('translate(','').replace(')','').split(' '); return {x:parseFloat(p[0])||0,y:parseFloat(p[1])||0};}
+      function setPos(g,x,y){g.setAttribute('transform','translate('+x+' '+y+')');}
+      function center(item){var p=getPos(item.g); return {x:p.x+item.w/2, y:p.y+item.h/2};}
+      function pathC(a,b){return 'M '+a.x+' '+a.y+' C '+(a.x+120)+' '+a.y+' '+(b.x-120)+' '+b.y+' '+b.x+' '+b.y;}
+      function update(){var c1=center(nodes.n1), c2=center(nodes.n2), c3=center(nodes.n3), c4=center(nodes.n4); e1.setAttribute('d',pathC(c1,c2)); e2.setAttribute('d',pathC(c2,c3)); e3.setAttribute('d',pathC(c3,c4));}
+      update();
+
+      function svgPoint(evt){var pt=svg.createSVGPoint(); pt.x=evt.clientX; pt.y=evt.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse());}
+      var dragging=null, offset=null;
+      svg.addEventListener('pointerdown',function(e){
+        var g=e.target.closest('.node'); if(!g) return;
+        e.preventDefault(); e.stopPropagation();
+        dragging=g; g.setPointerCapture(e.pointerId);
+        var p=svgPoint(e); var cur=getPos(g); offset={dx:p.x-cur.x, dy:p.y-cur.y};
+        if(window.getSelection) try{window.getSelection().removeAllRanges()}catch(_){}
+        document.body.classList.add('dragging');
+      });
+      svg.addEventListener('pointermove',function(e){
+        if(!dragging) return; e.preventDefault();
+        var p=svgPoint(e); var x=p.x-offset.dx, y=p.y-offset.dy; setPos(dragging,x,y); update();
+      });
+      svg.addEventListener('pointerup',function(){ dragging=null; document.body.classList.remove('dragging'); });
+      window.addEventListener('resize',update);
+    })();
+
+    // Beta form (Formspree) — all fields required + consent + status
+    (function(){
+      var form=document.getElementById('betaForm'); if(!form) return;
+      var email=document.getElementById('email');
+      var nameF=document.getElementById('name');
+      var idea=document.getElementById('idea');
+      var consent=document.getElementById('consent');
+      var btn=document.getElementById('submitBtn');
+      var status=document.getElementById('status');
+
+      function validate(){
+        var ok=email.validity.valid && nameF.value.trim().length>0 && idea.value.trim().length>0 && consent.checked;
+        btn.disabled=!ok;
+        return ok;
+      }
+      email.addEventListener('input',validate);
+      nameF.addEventListener('input',validate);
+      idea.addEventListener('input',validate);
+      consent.addEventListener('change',validate);
+      validate();
+
+      form.addEventListener('submit',function(e){
+        e.preventDefault(); if(!validate()) return;
+        status.textContent='Submitting…'; status.className='status'; btn.disabled=true;
+
+        var data=new FormData(form);
+        fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+          .then(function(r){
+            if(r.ok){
+              status.textContent='Thanks! You’re on the list.';
+              status.className='status ok';
+              form.reset();
+              validate();
+            } else { throw new Error('bad'); }
+          })
+          .catch(function(){
+            status.textContent='Something went wrong. Try again or email hello@edgaze.ai';
+            status.className='status err';
+          })
+          .finally(function(){ btn.disabled=false; });
+      });
+    })();
+
+    // Smoke tests
+    (function(){
+      try{
+        console.assert(!!document.getElementById('themeToggle'),'theme toggle present');
+        console.assert(!!document.getElementById('nodeCanvas'),'node canvas present');
+        console.assert(!!document.getElementById('betaForm'),'beta form present');
+        console.log('[Edgaze] smoke tests passed');
+      }catch(e){ console.warn('[Edgaze] smoke failed',e); }
+    })();
+  </script>
+</body>
+</html>

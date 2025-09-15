@@ -8,7 +8,7 @@
   <meta name="description" content="Edgaze is the AI super-app for students. Build study tools with a friendly node builder, share them, and earn credits on a campus marketplace. Join the beta.">
   <link rel="canonical" href="https://edgaze.ai/">
 
-  <!-- Favicons / app icons -->
+  <!-- Favicons / app icons (make sure these exist under landing/assets) -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="icon" href="assets/favicon.ico">
@@ -19,7 +19,7 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f15">
 
-  <!-- OG/Twitter (replace og-image when ready) -->
+  <!-- Open Graph / Twitter (replace OG when ready) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://edgaze.ai/">
   <meta property="og:title" content="Edgaze — Build, share & monetize AI-powered student tools">
@@ -37,7 +37,7 @@
 
   <style>
     :root{--bg:#0b0f15;--panel:#0f1520;--text:#e6edf6;--muted:#94a3b8;--border:rgba(255,255,255,.08);--pink:#ec4899;--cyan:#06b6d4;--grad:linear-gradient(135deg,var(--cyan),var(--pink));--glass:rgba(255,255,255,.06);--ring:0 0 0 3px rgba(6,182,212,.35)}
-    :root.light{--bg:#f9fafb;--panel:#ffffff;--text:#0b1220;--muted:#475569;--border:rgba(2,6,23,.08);--glass:rgba(0,0,0,.04)}
+    :root.light{--bg:#ffffff;--panel:#f9fafb;--text:#0b1220;--muted:#475569;--border:rgba(2,6,23,.08);--glass:rgba(0,0,0,.04)}
     *{box-sizing:border-box}
     html,body{height:100%;scroll-behavior:smooth}
     body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg)}
@@ -47,7 +47,7 @@
     header{position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);border-bottom:1px solid var(--border)}
     .nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
     .brand{display:flex;align-items:center;gap:6px;font-weight:800;-webkit-user-select:none;user-select:none;white-space:nowrap}
-    .logo-square{width:32px;height:32px;display:block;-webkit-user-select:none;user-select:none}
+    .logo-square{width:32px;height:32px;display:block}
     .logo-img{width:100%;height:100%;display:block;object-fit:contain;-webkit-user-select:none;user-select:none}
     .brand span:last-child{font-size:18px;letter-spacing:.2px}
 
@@ -59,15 +59,13 @@
     .btn.primary{background:var(--grad);border:none;color:#fff}
     #themeToggle{width:36px;height:36px;min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0}
 
-    /* MOBILE header tweaks */
-    @media (max-width: 640px){
-      .nav{padding:8px 12px}
-      .brand{gap:6px}
+    /* MOBILE header: hide Features/Roadmap, keep Join beta + toggle */
+    @media (max-width: 720px){
+      .nav{padding:10px 12px}
       .logo-square{width:28px;height:28px}
       .brand span:last-child{font-size:16px}
-      .nav-buttons .btn{padding:7px 12px;border-radius:12px;font-size:14px}
-      .nav-buttons .btn.primary{padding:7px 12px}
-      .actions{gap:8px}
+      .nav-buttons{display:none}
+      .btn{padding:9px 12px}
     }
 
     /* HERO */
@@ -130,8 +128,8 @@
         <div class="nav-buttons">
           <a class="btn" href="#features">Features</a>
           <a class="btn" href="#roadmap">Roadmap</a>
-          <a class="btn primary" href="#beta">Join beta</a>
         </div>
+        <a class="btn primary" href="#beta">Join beta</a>
         <button class="btn" id="themeToggle" aria-label="Switch to light mode"><span id="themeIcon">☀️</span></button>
       </div>
     </div>
@@ -205,7 +203,9 @@
       <h2>Join the Edgaze Beta</h2>
       <p class="muted">Sign up to get notified when invites roll out.</p>
       <form id="betaForm" method="POST" action="https://formspree.io/f/mnnbyaab" novalidate>
+        <!-- Server-side redirect + client fallback -->
         <input type="hidden" name="_redirect" value="/thanks.html">
+
         <div class="field">
           <label class="label" for="email">Email</label>
           <input class="input" id="email" type="email" name="email" placeholder="you@school.edu" required>
@@ -225,7 +225,9 @@
             I agree to be contacted about the beta.
           </label>
         </div>
+        <!-- Honeypot -->
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
         <button id="submitBtn" class="btn primary" type="submit" disabled>Join waitlist</button>
         <div class="status" id="status" aria-live="polite"></div>
       </form>
